@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d19">
+  <meta name="description" content="Dhiraj Patel — B.Voc Software Development student exploring web development and practical technology projects.">
+  <title>Dhiraj Patel | Developer Portfolio</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #080d19;
+      --surface: #101a2b;
+      --surface-2: #142239;
+      --text: #edf4ff;
+      --muted: #a6b5ca;
+      --line: rgba(174, 198, 232, .15);
+      --accent: #69d5ff;
+      --accent-2: #9b8cff;
+      --radius: 22px;
+      --max: 1080px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background:
+        radial-gradient(ellipse at 85% 5%, rgba(83, 111, 255, .16), transparent 32rem),
+        radial-gradient(ellipse at 5% 35%, rgba(48, 190, 220, .10), transparent 28rem),
+        var(--bg);
+      color: var(--text);
+      font: 16px/1.7 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: auto; }
+    .nav-wrap { position: sticky; top: 0; z-index: 10; background: rgba(8,13,25,.82); backdrop-filter: blur(16px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 18px; }
+    .brand { font-weight: 800; letter-spacing: -.04em; font-size: 1.1rem; }
+    .brand span { color: var(--accent); }
+    .nav-links { display: flex; flex-wrap: wrap; gap: 20px; color: var(--muted); font-size: .9rem; }
+    .nav-links a:hover { color: var(--accent); }
+    .hero { padding: 88px 0 68px; display: grid; grid-template-columns: 1.45fr .8fr; align-items: center; gap: 48px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--accent); border: 1px solid rgba(105,213,255,.25); background: rgba(105,213,255,.07); padding: 7px 13px; border-radius: 999px; font-size: .82rem; font-weight: 650; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: #69e6a6; box-shadow: 0 0 14px #69e6a6; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5.3rem); line-height: 1.04; letter-spacing: -.065em; margin: 22px 0 16px; }
+    .gradient { background: linear-gradient(100deg, #eaf7ff 10%, #69d5ff 55%, #a99aff 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .lead { color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.2rem); max-width: 650px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 46px; padding: 11px 18px; border-radius: 13px; font-weight: 700; border: 1px solid var(--line); transition: transform .2s, border-color .2s, background .2s; }
+    .btn:hover { transform: translateY(-2px); border-color: rgba(105,213,255,.6); }
+    .btn.primary { background: linear-gradient(110deg, #58c9f5, #8e8cff); color: #07111f; border: 0; }
+    .profile-card { border: 1px solid var(--line); background: linear-gradient(145deg, rgba(20,34,57,.95), rgba(13,22,38,.88)); border-radius: 28px; padding: 26px; box-shadow: 0 24px 80px rgba(0,0,0,.24); }
+    .avatar { width: 88px; height: 88px; display: grid; place-items: center; border-radius: 26px; font-size: 2rem; font-weight: 850; color: #07111f; background: linear-gradient(135deg, var(--accent), var(--accent-2)); }
+    .profile-card h2 { margin: 18px 0 3px; font-size: 1.35rem; }
+    .profile-card p { color: var(--muted); margin: 0; }
+    .mini-line { height: 1px; background: var(--line); margin: 20px 0; }
+    .profile-meta { display: grid; gap: 10px; color: var(--muted); font-size: .92rem; }
+    .profile-meta strong { color: var(--text); font-weight: 650; }
+    section { padding: 42px 0; scroll-margin-top: 85px; }
+    .section-head { margin-bottom: 22px; }
+    .kicker { color: var(--accent); text-transform: uppercase; letter-spacing: .14em; font-size: .75rem; font-weight: 800; }
+    h2.section-title { margin: 5px 0 0; font-size: clamp(1.8rem, 4vw, 2.5rem); letter-spacing: -.045em; line-height: 1.2; }
+    .section-copy { color: var(--muted); max-width: 760px; margin: 12px 0 0; }
+    .panel { background: rgba(16,26,43,.82); border: 1px solid var(--line); border-radius: var(--radius); padding: 25px; }
+    .about-grid { display: grid; grid-template-columns: 1.2fr .8fr; gap: 18px; }
+    .facts { display: grid; gap: 12px; }
+    .fact { padding: 15px; background: var(--surface-2); border: 1px solid var(--line); border-radius: 15px; }
+    .fact small { display: block; color: var(--muted); margin-bottom: 3px; }
+    .fact strong { font-size: .98rem; }
+    .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+    .chip { border: 1px solid rgba(105,213,255,.2); color: #ccefff; background: rgba(105,213,255,.07); border-radius: 999px; padding: 8px 13px; font-size: .9rem; }
+    .project-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .project { display: flex; flex-direction: column; min-height: 260px; }
+    .project-icon { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 14px; background: linear-gradient(135deg, rgba(105,213,255,.18), rgba(155,140,255,.18)); border: 1px solid var(--line); font-size: 1.25rem; }
+    .project h3 { margin: 17px 0 7px; font-size: 1.15rem; }
+    .project p { color: var(--muted); font-size: .94rem; margin: 0 0 18px; }
+    .status { color: #b8c8dc; font-size: .78rem; margin-top: auto; }
+    .education { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .education h3 { margin: 0 0 6px; }
+    .education p { color: var(--muted); margin: 0; }
+    .contact-box { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    footer { padding: 30px 0 42px; color: var(--muted); border-top: 1px solid var(--line); font-size: .88rem; }
+    .footer-inner { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 30px, var(--max)); }
+      nav { align-items: flex-start; flex-direction: column; padding: 13px 0; gap: 8px; }
+      .nav-links { gap: 13px; font-size: .83rem; }
+      .hero { grid-template-columns: 1fr; padding: 60px 0 40px; gap: 28px; }
+      .profile-card { max-width: 480px; }
+      .about-grid, .education { grid-template-columns: 1fr; }
+      .project-grid { grid-template-columns: 1fr; }
+      section { padding: 32px 0; }
+      .panel { padding: 20px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="nav-wrap">
+    <nav class="wrap" aria-label="Main navigation">
+      <a class="brand" href="#home">DP<span>.</span></a>
+      <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+  </div>
+
+  <main>
+    <header class="hero wrap" id="home">
+      <div>
+        <span class="eyebrow"><span class="dot"></span> Student • Learning by building</span>
+        <h1>Hi, I'm <span class="gradient">Dhiraj Patel.</span></h1>
+        <p class="lead">A B.Voc Software Development student at IGNTU, exploring web development and building practical digital projects. I enjoy learning new technologies and turning ideas into useful experiences.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
+          <a class="btn" href="https://github.com/pateldheeraj885-pixel" target="_blank" rel="noopener noreferrer">GitHub profile ↗</a>
+        </div>
+      </div>
+      <aside class="profile-card" aria-label="Profile summary">
+        <div class="avatar" aria-hidden="true">DP</div>
+        <h2>Dhiraj Patel</h2>
+        <p>B.Voc Software Development Student</p>
+        <div class="mini-line"></div>
+        <div class="profile-meta">
+          <div><strong>University</strong><br>Indira Gandhi National Tribal University</div>
+          <div><strong>Focus</strong><br>Web development • Programming fundamentals</div>
+          <div><strong>Based in</strong><br>India</div>
+        </div>
+      </aside>
+    </header>
+
+    <section class="wrap" id="about">
+      <div class="section-head">
+        <div class="kicker">01 / About</div>
+        <h2 class="section-title">A little about me</h2>
+      </div>
+      <div class="about-grid">
+        <div class="panel">
+          <p class="section-copy" style="margin:0">I am currently pursuing a B.Voc in Software Development at Indira Gandhi National Tribal University (IGNTU). I am at the beginning of my development journey, strengthening my programming foundations and learning how to create useful, accessible websites. I value consistency, curiosity and hands-on practice.</p>
+        </div>
+        <div class="facts">
+          <div class="fact"><small>Current study</small><strong>B.Voc Software Development</strong></div>
+          <div class="fact"><small>University</small><strong>IGNTU, Amarkantak</strong></div>
+          <div class="fact"><small>Learning approach</small><strong>Practice • Build • Improve</strong></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="skills">
+      <div class="section-head">
+        <div class="kicker">02 / Skills</div>
+        <h2 class="section-title">Tools I'm learning</h2>
+        <p class="section-copy">These are learning areas, not claims of professional-level expertise. I will update this list as I gain practical experience.</p>
+      </div>
+      <div class="panel">
+        <div class="chips">
+          <span class="chip">C Programming</span>
+          <span class="chip">HTML</span>
+          <span class="chip">CSS</span>
+          <span class="chip">JavaScript — Learning</span>
+          <span class="chip">GitHub — Learning</span>
+          <span class="chip">AWS Amplify — Learning</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="projects">
+      <div class="section-head">
+        <div class="kicker">03 / Projects</div>
+        <h2 class="section-title">Things I'm working on</h2>
+        <p class="section-copy">Selected project concepts and development work. Details and live links can be added as each project is completed.</p>
+      </div>
+      <div class="project-grid">
+        <article class="panel project">
+          <div class="project-icon" aria-hidden="true">⌖</div>
+          <h3>Viksit Sakti</h3>
+          <p>A district-focused business directory and local marketplace concept designed to help people discover local sellers and services in Sakti, Chhattisgarh.</p>
+          <span class="status">Status: Project / ongoing development</span>
+        </article>
+        <article class="panel project">
+          <div class="project-icon" aria-hidden="true">▦</div>
+          <h3>Smart Campus</h3>
+          <p>A campus-support project concept exploring attendance, class information and student resources in one accessible place.</p>
+          <span class="status">Status: Project concept / development</span>
+        </article>
+        <article class="panel project">
+          <div class="project-icon" aria-hidden="true">✦</div>
+          <h3>Other Projects</h3>
+          <p>A space for future programming exercises, experiments and practical projects as I continue learning software development.</p>
+          <span class="status">Status: Growing collection</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="wrap" id="education">
+      <div class="section-head">
+        <div class="kicker">04 / Education</div>
+        <h2 class="section-title">Learning journey</h2>
+      </div>
+      <div class="education">
+        <div class="panel">
+          <h3>B.Voc — Software Development</h3>
+          <p>Indira Gandhi National Tribal University (IGNTU), Amarkantak</p>
+          <p style="margin-top:10px">Currently pursuing</p>
+        </div>
+        <div class="panel">
+          <h3>Focus areas</h3>
+          <p>Programming fundamentals, problem solving and building a foundation in web development.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap" id="contact">
+      <div class="panel contact-box">
+        <div>
+          <div class="kicker">05 / Contact</div>
+          <h2 class="section-title">Let's connect</h2>
+          <p class="section-copy">For project updates and professional interests, visit my GitHub profile.</p>
+        </div>
+        <a class="btn primary" href="https://github.com/pateldheeraj885-pixel" target="_blank" rel="noopener noreferrer">Visit GitHub ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-inner">
+      <span>© <span id="year">2026</span> Dhiraj Patel. Built with HTML & CSS.</span>
+      <a href="#home">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>
